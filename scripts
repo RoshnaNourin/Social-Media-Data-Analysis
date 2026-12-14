@@ -1,0 +1,823 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "!pip install pandas numpy matplotlib seaborn\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "!pip install pandas numpy matplotlib seaborn --quiet  # --quiet hides unnecessary logs"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "!pip install --upgrade pip --quiet"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "✅ Libraries imported successfully!\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n",
+    "import warnings\n",
+    "warnings.filterwarnings('ignore')  # Hide warnings\n",
+    "\n",
+    "print(\"✅ Libraries imported successfully!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>username</th>\n",
+       "      <th>post</th>\n",
+       "      <th>likes</th>\n",
+       "      <th>date</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>@user1</td>\n",
+       "      <td>Hello!</td>\n",
+       "      <td>10</td>\n",
+       "      <td>2025-04-01</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>@user2</td>\n",
+       "      <td>Data analysis</td>\n",
+       "      <td>24</td>\n",
+       "      <td>2025-04-02</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>@user3</td>\n",
+       "      <td>Python fun</td>\n",
+       "      <td>8</td>\n",
+       "      <td>2025-04-03</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "  username           post  likes        date\n",
+       "0   @user1         Hello!     10  2025-04-01\n",
+       "1   @user2  Data analysis     24  2025-04-02\n",
+       "2   @user3     Python fun      8  2025-04-03"
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df = pd.read_csv(\"social_media_data.csv\")  # Replace with your filename\n",
+    "df.head()  # Preview first 5 rows"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "✅ File 'social_media_data.csv' created!\n"
+     ]
+    },
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>username</th>\n",
+       "      <th>post</th>\n",
+       "      <th>likes</th>\n",
+       "      <th>date</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>@user1</td>\n",
+       "      <td>Hello!</td>\n",
+       "      <td>10</td>\n",
+       "      <td>2025-04-01</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>@user2</td>\n",
+       "      <td>Data analysis</td>\n",
+       "      <td>24</td>\n",
+       "      <td>2025-04-02</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>@user3</td>\n",
+       "      <td>Python fun</td>\n",
+       "      <td>8</td>\n",
+       "      <td>2025-04-03</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "  username           post  likes        date\n",
+       "0   @user1         Hello!     10  2025-04-01\n",
+       "1   @user2  Data analysis     24  2025-04-02\n",
+       "2   @user3     Python fun      8  2025-04-03"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "# Create sample data\n",
+    "data = {\n",
+    "    \"username\": [\"@user1\", \"@user2\", \"@user3\"],\n",
+    "    \"post\": [\"Hello!\", \"Data analysis\", \"Python fun\"],\n",
+    "    \"likes\": [10, 24, 8],\n",
+    "    \"date\": [\"2025-04-01\", \"2025-04-02\", \"2025-04-03\"]\n",
+    "}\n",
+    "df = pd.DataFrame(data)\n",
+    "df.to_csv(\"social_media_data.csv\", index=False)  # Save to CSV\n",
+    "print(\"✅ File 'social_media_data.csv' created!\")\n",
+    "\n",
+    "# Load the file to verify\n",
+    "pd.read_csv(\"social_media_data.csv\").head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>username</th>\n",
+       "      <th>post</th>\n",
+       "      <th>likes</th>\n",
+       "      <th>date</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>@user1</td>\n",
+       "      <td>Hello!</td>\n",
+       "      <td>10</td>\n",
+       "      <td>2025-04-01</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>@user2</td>\n",
+       "      <td>Data analysis</td>\n",
+       "      <td>24</td>\n",
+       "      <td>2025-04-02</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>@user3</td>\n",
+       "      <td>Python fun</td>\n",
+       "      <td>8</td>\n",
+       "      <td>2025-04-03</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "  username           post  likes        date\n",
+       "0   @user1         Hello!     10  2025-04-01\n",
+       "1   @user2  Data analysis     24  2025-04-02\n",
+       "2   @user3     Python fun      8  2025-04-03"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "df = pd.read_csv(\"social_media_data.csv\")  # Case-sensitive!\n",
+    "df.head()  # Preview"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Rows: 3 Columns: 4\n",
+      "\n",
+      "Data types:\n",
+      " username    object\n",
+      "post        object\n",
+      "likes        int64\n",
+      "date        object\n",
+      "dtype: object\n"
+     ]
+    },
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>likes</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>count</th>\n",
+       "      <td>3.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>mean</th>\n",
+       "      <td>14.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>std</th>\n",
+       "      <td>8.717798</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>min</th>\n",
+       "      <td>8.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>25%</th>\n",
+       "      <td>9.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>50%</th>\n",
+       "      <td>10.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>75%</th>\n",
+       "      <td>17.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>max</th>\n",
+       "      <td>24.000000</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "           likes\n",
+       "count   3.000000\n",
+       "mean   14.000000\n",
+       "std     8.717798\n",
+       "min     8.000000\n",
+       "25%     9.000000\n",
+       "50%    10.000000\n",
+       "75%    17.000000\n",
+       "max    24.000000"
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Check data structure\n",
+    "print(\"Rows:\", df.shape[0], \"Columns:\", df.shape[1])\n",
+    "print(\"\\nData types:\\n\", df.dtypes)\n",
+    "\n",
+    "# Summary statistics for numeric columns\n",
+    "df.describe()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Drop duplicates\n",
+    "df = df.drop_duplicates()\n",
+    "\n",
+    "# Convert 'date' to datetime (for time-series analysis)\n",
+    "df['date'] = pd.to_datetime(df['date'])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Average likes per user:\n",
+      " username\n",
+      "@user2    24\n",
+      "@user1    10\n",
+      "@user3     8\n",
+      "Name: likes, dtype: int64\n",
+      "\n",
+      "Top 5 active users:\n",
+      " @user3    1\n",
+      "@user2    1\n",
+      "@user1    1\n",
+      "Name: username, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 1. Average likes per user\n",
+    "avg_likes = df.groupby('username')['likes'].mean().sort_values(ascending=False)\n",
+    "print(\"Average likes per user:\\n\", avg_likes)\n",
+    "\n",
+    "# 2. Most active users (post count)\n",
+    "active_users = df['username'].value_counts().head(5)\n",
+    "print(\"\\nTop 5 active users:\\n\", active_users)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "image/png": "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\n",
+      "text/plain": [
+       "<Figure size 720x432 with 2 Axes>"
+      ]
+     },
+     "metadata": {
+      "needs_background": "light"
+     },
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "# Daily posts and likes\n",
+    "daily_stats = df.set_index('date').resample('D').agg({'post':'count', 'likes':'sum'})\n",
+    "daily_stats.plot(subplots=True, figsize=(10, 6))\n",
+    "plt.suptitle(\"Daily Post Activity & Likes\")\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "image/png": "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\n",
+      "text/plain": [
+       "<Figure size 432x288 with 2 Axes>"
+      ]
+     },
+     "metadata": {
+      "needs_background": "light"
+     },
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "df['hour'] = df['date'].dt.hour  # Extract hour\n",
+    "heatmap_data = df.pivot_table(index='hour', values='likes', aggfunc='mean')\n",
+    "sns.heatmap(heatmap_data, cmap='YlOrRd')\n",
+    "plt.title(\"Average Likes by Hour of Day\")\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Social Media Analytics Report\n",
+      "============================\n",
+      "Total Posts: 3\n",
+      "Unique Users: 3\n",
+      "Average Likes: 14.0\n",
+      "Most Active User: @user3 (1 posts)\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Save all results\n",
+    "df.to_csv(\"analyzed_social_media_data.csv\", index=False)\n",
+    "\n",
+    "# Generate a summary report\n",
+    "report = f\"\"\"\n",
+    "Social Media Analytics Report\n",
+    "============================\n",
+    "Total Posts: {len(df)}\n",
+    "Unique Users: {df['username'].nunique()}\n",
+    "Average Likes: {df['likes'].mean():.1f}\n",
+    "Most Active User: {active_users.index[0]} ({active_users.iloc[0]} posts)\n",
+    "\"\"\"\n",
+    "print(report)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "report = f\"\"\"\n",
+    "Social Media Analytics Report\n",
+    "============================\n",
+    "Total Posts: {len(df)}\n",
+    "Unique Users: {df['username'].nunique()}\n",
+    "Average Likes: {df['likes'].mean():.1f}\n",
+    "Most Active User: {active_users.index[0]} ({active_users.iloc[0]} posts)\n",
+    "\"\"\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "metadata": {},
+   "outputs": [
+    {
+     "ename": "SyntaxError",
+     "evalue": "invalid syntax (<ipython-input-14-f4dc3eaaf40d>, line 2)",
+     "output_type": "error",
+     "traceback": [
+      "\u001b[0;36m  File \u001b[0;32m\"<ipython-input-14-f4dc3eaaf40d>\"\u001b[0;36m, line \u001b[0;32m2\u001b[0m\n\u001b[0;31m    **Author**: Mukesh\u001b[0m\n\u001b[0m     ^\u001b[0m\n\u001b[0;31mSyntaxError\u001b[0m\u001b[0;31m:\u001b[0m invalid syntax\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Social Media Data Analytics  \n",
+    "**Author**: Nourin  \n",
+    "**Date**: 2 February 2024 \n",
+    "\n",
+    "## Project Overview  \n",
+    "Analyze engagement metrics (likes, posts) and user activity from social media data."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Social Media Data Analytics  \n",
+    "     **Author**: Nourin  \n",
+    "     **Date**: 2 February 2024  \n",
+    "\n",
+    "     ## Project Overview  \n",
+    "     Analyze engagement metrics (likes, posts) and user activity from social media data."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Social Media Data Analytics  \n",
+    "     **Author**: Mukesh  \n",
+    "     **Date**: 26 February 2025  \n",
+    "\n",
+    "     ## Project Overview  \n",
+    "     Analyze engagement metrics (likes, posts) and user activity from social media data."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Social Media Data Analytics  \n",
+    "     **Author**: Nourin  \n",
+    "     **Date**: 2 February 2024  \n",
+    "\n",
+    "     ## Project Overview  \n",
+    "     Analyze engagement metrics (likes, posts) and user activity from social media data."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Social Media Data Analytics  \n",
+    "   **Author**: Nourin  \n",
+    "   **Date**: 2 February 2024  \n",
+    "\n",
+    "   ### Project Overview  \n",
+    "   Analyze engagement metrics (likes, posts) and user activity from social media data.# Convert 'date' to datetime (if not already done)\n",
+    "df['date'] = pd.to_datetime(df['date'])\n",
+    "\n",
+    "# Plot daily likes over time\n",
+    "df.set_index('date')['likes'].plot(\n",
+    "    title='Daily Likes Trend', \n",
+    "    figsize=(10, 4),\n",
+    "    marker='o',\n",
+    "    color='green'\n",
+    ")\n",
+    "plt.xlabel('Date')\n",
+    "plt.ylabel('Likes')\n",
+    "plt.grid()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Convert 'date' to datetime (if not already done)\n",
+    "df['date'] = pd.to_datetime(df['date'])\n",
+    "\n",
+    "# Plot daily likes over time\n",
+    "df.set_index('date')['likes'].plot(\n",
+    "    title='Daily Likes Trend', \n",
+    "    figsize=(10, 4),\n",
+    "    marker='o',\n",
+    "    color='green'\n",
+    ")\n",
+    "plt.xlabel('Date')\n",
+    "plt.ylabel('Likes')\n",
+    "plt.grid()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Top 3 users by average likes\n",
+    "top_users = df.groupby('username').agg(\n",
+    "    post_count=('post', 'count'),\n",
+    "    avg_likes=('likes', 'mean')\n",
+    ").sort_values('avg_likes', ascending=False).head(3)\n",
+    "\n",
+    "print(\"🏆 Top Users by Engagement:\")\n",
+    "top_users"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df.to_csv(\"final_analyzed_data.csv\", index=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Save the last plot (repeat for others)\n",
+    "plt.savefig('sentiment_analysis.png', bbox_inches='tight', dpi=300)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Key Findings  \n",
+    "1. **Engagement**: Average likes per post = 14.0.  \n",
+    "2. **Top User**: `@user1` had the highest activity.  \n",
+    "3. **Trends**: Likes peaked on [insert date from your plot].  \n",
+    "4. **Sentiment**: Most posts were neutral/positive (if analyzed)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "## Key Findings\n",
+    "\n",
+    "1. **Engagement**: Average likes per post = 14.0\n",
+    "2. **Top User**: @user1 had the highest activity  \n",
+    "3. **Trends**: Likes peaked on 2025-04-02  \n",
+    "4. **Sentiment**: Most posts were neutral/positive"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Key Findings\n",
+    "\n",
+    "1. **Engagement**: Average likes per post = 14.0\n",
+    "2. **Top User**: @user1 had the highest activity  \n",
+    "3. **Trends**: Likes peaked on 2025-04-02  \n",
+    "4. **Sentiment**: Most posts were neutral/positive"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Check if files exist\n",
+    "import os\n",
+    "print(\"Files in directory:\", os.listdir())\n",
+    "\n",
+    "# If files are missing, regenerate them:\n",
+    "# df.to_csv(\"analyzed_data.csv\", index=False)  # Uncomment if needed\n",
+    "# plt.savefig(\"sentiment_analysis.png\")             # Uncomment if needed"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "3. Trends: Likes peaked on 2025-04-02  # Confirm this date matches your data"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "3. Trends: Likes peaked on 2025-04-02  # Confirm this date matches your data"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Social Media Data Analytics  \n",
+    "**Author**: Nourin  \n",
+    "**Date**: 2 February 2024  \n",
+    "**Course**: Coursera's \"Data Analysis and Visualization with Python\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.7.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}
