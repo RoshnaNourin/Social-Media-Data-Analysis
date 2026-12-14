@@ -8,4 +8,4 @@ Python (Pandas, Matplotlib, Seaborn, TextBlob)
 
 Jupyter Notebook
 
-Key Deliverables: ✅ Processed dataset (analyzed_data.csv) ✅ Interactive Jupyter Notebook (social_media_analysis.ipynb) ✅ Visualizations (e.g., sentiment_analysis.png)
+Key Deliverables: ✅ Processed dataset (analyzed_data.csv) ✅ Interactive Jupyter Notebook (analysis.ipynb) ✅ Visualizations (e.g., sentiment_analysis.png)
